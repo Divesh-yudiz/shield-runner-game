@@ -1,0 +1,50 @@
+[
+  {
+    "id": "recycle-1",
+    "question": "Which bin is usually right for clean plastic bottles?",
+    "options": ["General landfill", "Recycling", "Organic compost", "Electronic waste"],
+    "correctIndex": 1
+  },
+  {
+    "id": "energy-1",
+    "question": "Which habit saves the most electricity at home?",
+    "options": ["Leaving lights on all day", "Using LED bulbs", "Opening windows with AC running", "Keeping chargers plugged in unused"],
+    "correctIndex": 1
+  },
+  {
+    "id": "water-1",
+    "question": "What reduces water waste while brushing teeth?",
+    "options": ["Running tap the whole time", "Turning off tap until rinse", "Using hot water only", "Brushing faster without rinsing"],
+    "correctIndex": 1
+  },
+  {
+    "id": "transport-1",
+    "question": "Which commute choice lowers your carbon footprint most?",
+    "options": ["Solo drive every day", "Carpooling or public transit", "Idling engine while parked", "Taking separate trips for each errand"],
+    "correctIndex": 1
+  },
+  {
+    "id": "paper-1",
+    "question": "Before recycling paper, what should you usually do?",
+    "options": ["Soak it in oil", "Remove food grease if stained — compost instead", "Always shred confidential docs into recycling loose", "Glue glitter crafts into standard paper recycling"],
+    "correctIndex": 1
+  },
+  {
+    "id": "wildlife-1",
+    "question": "Why avoid releasing balloons outdoors?",
+    "options": ["They biodegrade overnight safely", "Animals can ingest scraps or strings", "They improve soil nutrients", "They help birds navigate"],
+    "correctIndex": 1
+  },
+  {
+    "id": "food-1",
+    "question": "Food waste in landfill mainly contributes to:",
+    "options": ["Extra oxygen in soil", "Methane from decomposition", "Cleaner groundwater", "Fewer pests"],
+    "correctIndex": 1
+  },
+  {
+    "id": "plastic-1",
+    "question": "Single-use plastic bags often harm oceans because:",
+    "options": ["They dissolve in minutes", "They photodegrade slowly and trap wildlife", "Fish eat only metal", "Saltwater destroys all plastic instantly"],
+    "correctIndex": 1
+  }
+]

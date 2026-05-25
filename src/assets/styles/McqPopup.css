@@ -1,0 +1,237 @@
+/* ─── Keyframes ─────────────────────────────────────────── */
+@keyframes mcq-overlay-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mcq-overlay-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes mcq-card-in {
+  from {
+    opacity: 0;
+    transform: scale(0.88) translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes mcq-card-out {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(0.88) translateY(-20px);
+  }
+}
+
+/* ─── Overlay ────────────────────────────────────────────── */
+.mcq-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 8, 35, 0.70);
+  backdrop-filter: blur(5px);
+  box-sizing: border-box;
+}
+
+.mcq-overlay--opening {
+  animation: mcq-overlay-in 0.28s ease-out forwards;
+}
+
+.mcq-overlay--closing {
+  animation: mcq-overlay-out 0.24s ease-in forwards;
+}
+
+/* ─── Wrapper (card + timer stacked) ────────────────────── */
+.mcq-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(680px, 90%);
+  gap: 14px;
+}
+
+/* ─── Card ───────────────────────────────────────────────── */
+.mcq-card {
+  width: 100%;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-color: transparent;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.mcq-card--opening {
+  animation: mcq-card-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.mcq-card--closing {
+  animation: mcq-card-out 0.28s cubic-bezier(0.5, 0, 1, 1) forwards;
+}
+
+/* ─── Header — sits in the dark navy band of pop-bg.png ─── */
+.mcq-header {
+  padding: 28px 48px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mcq-title {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: clamp(1rem, 2.6vw, 1.25rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(80, 180, 255, 0.6);
+}
+
+/* ─── Body — sits in the light blue area of pop-bg.png ──── */
+.mcq-body {
+  padding: 24px 48px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mcq-question {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: clamp(0.95rem, 2.4vw, 1.1rem);
+  font-weight: 600;
+  line-height: 1.55;
+  color: #0a1535;
+  text-align: center;
+}
+
+/* ─── Options ────────────────────────────────────────────── */
+.mcq-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 16px;
+}
+
+.mcq-option {
+  appearance: none;
+  border: 2px solid rgba(30, 90, 200, 0.30);
+  background: rgba(255, 255, 255, 0.52);
+  color: #0d1e45;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: clamp(0.88rem, 2vw, 1rem);
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  backdrop-filter: blur(2px);
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.12s ease;
+}
+
+.mcq-option:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(30, 120, 230, 0.65);
+  transform: translateX(5px);
+}
+
+.mcq-option:active:not(:disabled) {
+  transform: translateX(5px) scale(0.99);
+}
+
+.mcq-option:disabled {
+  cursor: default;
+  opacity: 0.58;
+}
+
+.mcq-option--correct {
+  background: rgba(34, 197, 94, 0.30) !important;
+  border-color: #22c55e !important;
+  color: #14532d !important;
+  opacity: 1 !important;
+  transform: none !important;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.40);
+}
+
+.mcq-option--wrong {
+  background: rgba(239, 68, 68, 0.28) !important;
+  border-color: #ef4444 !important;
+  color: #7f1d1d !important;
+  opacity: 1 !important;
+  transform: none !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.35);
+}
+
+.mcq-option:focus-visible {
+  outline: 2px solid rgba(60, 160, 255, 0.9);
+  outline-offset: 2px;
+}
+
+.mcq-overlay--closing .mcq-option {
+  pointer-events: none;
+}
+
+/* ─── Timer ──────────────────────────────────────────────── */
+.mcq-timer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.mcq-timer-track {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.mcq-timer-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ffcc00, #ff8800);
+  border-radius: 6px;
+  transition: width 1s linear;
+}
+
+.mcq-timer-label {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.88rem;
+  letter-spacing: 0.09em;
+  color: #ffe066;
+}
+
+.mcq-timer-label strong {
+  font-weight: 800;
+}
